@@ -399,23 +399,21 @@ export default async function ({ addon, console, msg }) {
   fullBox.className = "box";
   const fullHead = document.createElement("div");
   fullHead.className = "box-head";
-  const fullH2 = document.createElement("h2");
   const fullAvatarLink = document.createElement("a");
+  fullAvatarLink.className = "portrait";
   fullAvatarLink.href = profileUrl(user.username);
   const fullAvatarImg = document.createElement("img");
-  fullAvatarImg.className = "user-icon";
   fullAvatarImg.src = avatarSrc;
-  fullAvatarImg.width = 32;
-  fullAvatarImg.height = 32;
-  fullAvatarImg.style.marginRight = "8px";
-  fullAvatarImg.style.verticalAlign = "middle";
+  fullAvatarImg.width = 45;
+  fullAvatarImg.height = 45;
   fullAvatarLink.appendChild(fullAvatarImg);
+  const fullH2 = document.createElement("h2");
   const fullUserLink = document.createElement("a");
   fullUserLink.href = profileUrl(user.username);
   fullUserLink.textContent = user.username;
   const fullSectionSpan = document.createElement("span");
-  fullH2.append(fullAvatarLink, fullUserLink, " \u00bb ", fullSectionSpan);
-  fullHead.appendChild(fullH2);
+  fullH2.append(fullUserLink, " \u00bb ", fullSectionSpan);
+  fullHead.append(fullAvatarLink, fullH2);
   const fullContent = document.createElement("div");
   fullContent.className = "box-content";
   const fullGridWrap = document.createElement("div");
@@ -645,12 +643,7 @@ export default async function ({ addon, console, msg }) {
     }
     const frag = document.createDocumentFragment();
     for (const it of items) {
-      frag.appendChild(document.createTextNode("\n       "));
-      const spacer = document.createElement("li");
-      spacer.appendChild(document.createTextNode("\n"));
-      frag.appendChild(spacer);
       frag.appendChild(createFullItem(kind, it, showAuthor));
-      frag.appendChild(document.createTextNode("\n"));
     }
     ul.appendChild(frag);
   }

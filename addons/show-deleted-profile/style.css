@@ -231,6 +231,37 @@
   font-size: 13px;
 }
 
+.sa-deleted-profile #sa-sdp-full-view .box-head {
+  padding: 8px 20px;
+}
+
+.sa-deleted-profile #sa-sdp-full-view .box-head .portrait {
+  float: left;
+  margin-right: 12px;
+}
+
+.sa-deleted-profile #sa-sdp-full-view .box-head .portrait img {
+  display: block;
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--darkWww-border-20, #ccc);
+}
+
+.sa-deleted-profile #sa-sdp-full-view .box-head h2 {
+  line-height: 47px;
+  margin: 0;
+}
+
+.sa-deleted-profile #sa-sdp-full-view .media-grid ul {
+  margin-left: 20px;
+}
+
+.sa-deleted-profile #sa-sdp-full-view .media-grid .project.thumb.item,
+.sa-deleted-profile #sa-sdp-full-view .media-grid .gallery.thumb.item {
+  margin-right: 22px;
+  margin-bottom: 14px;
+}
+
 .sa-deleted-profile #sa-sdp-full-view .media-grid .msg {
   list-style: none;
   padding: 12px 0;
