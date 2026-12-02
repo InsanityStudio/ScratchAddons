@@ -238,12 +238,8 @@
   font-style: italic;
 }
 
-.sa-deleted-profile .box-head {
+.sa-deleted-profile #sections .box-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-
-.sa-deleted-profile #profile-data .box-head {
-  display: block;
 }

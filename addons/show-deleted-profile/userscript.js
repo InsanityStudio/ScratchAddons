@@ -433,16 +433,30 @@ export default async function ({ addon, console, msg }) {
   const sectionEndpoint = (key, limit, offset) =>
     `/users/${encodeURIComponent(user.username)}/${SECTIONS[key].path}?limit=${limit}&offset=${offset}`;
 
+  const makerQueue = [];
+  let makerActive = 0;
+  function pumpMakerQueue() {
+    while (makerActive < 6 && makerQueue.length) {
+      const { link, item } = makerQueue.shift();
+      makerActive++;
+      fetchScratchAPI("/projects/" + encodeURIComponent(item.id))
+        .then(({ data }) => {
+          const n = data?.author?.username;
+          if (!n) return;
+          link.textContent = n;
+          link.href = profileUrl(n);
+        })
+        .catch(() => {})
+        .finally(() => {
+          makerActive--;
+          pumpMakerQueue();
+        });
+    }
+  }
   function fillMaker(link, item) {
     if (!link) return;
-    fetchScratchAPI("/projects/" + encodeURIComponent(item.id))
-      .then(({ data }) => {
-        const n = data?.author?.username;
-        if (!n) return;
-        link.textContent = n;
-        link.href = profileUrl(n);
-      })
-      .catch(() => {});
+    makerQueue.push({ link, item });
+    pumpMakerQueue();
   }
 
   function createCard(kind, item, showAuthor) {
@@ -774,6 +788,20 @@ export default async function ({ addon, console, msg }) {
         page > 1 ? "No more results." : sec.empty(user.username),
         key === "favorites" ? "author" : key === "projects" ? "owner" : false
       );
+
+      if (COUNTED.includes(key) && countCache.get(key) == null) {
+        if (page === 1 && items.length < PAGE_SIZE) {
+          countCache.set(key, items.length);
+          fullSectionSpan.textContent = `${sec.fullTitle} (${items.length})`;
+        } else {
+          countItems(key)
+            .then((n) => {
+              countCache.set(key, n);
+              if (currentFull.key === key) fullSectionSpan.textContent = `${sec.fullTitle} (${n})`;
+            })
+            .catch(() => {});
+        }
+      }
 
       if (page > 1 || hasNext) {
         const prev = document.createElement(page > 1 ? "a" : "span");
