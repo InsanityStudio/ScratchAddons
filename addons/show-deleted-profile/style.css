@@ -231,6 +231,10 @@
   font-size: 13px;
 }
 
+.sa-deleted-profile #sa-sdp-full-view .box-head .portrait {
+  margin-right: 16px;
+}
+
 .sa-deleted-profile #sa-sdp-full-view .media-grid ul {
   margin-left: 20px;
 }
