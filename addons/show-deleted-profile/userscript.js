@@ -19,11 +19,11 @@ export default async function ({ addon, console, msg }) {
   const requestedUsername = decodeURIComponent(match[1]);
   const initialSection = match[2] || null;
 
-  await addon.tab.waitForElement("#content");
-  if (document.querySelector("#profile-data")) return;
+  const el = await addon.tab.waitForElement("#page-404, #profile-data");
+  if (el.id === "profile-data" || document.querySelector("#profile-data")) return;
 
-  const content = document.querySelector("#content");
-  const orig404 = content.querySelector("#page-404") || content.firstElementChild;
+  const content = document.querySelector("#content") || el.parentElement;
+  const orig404 = content.querySelector("#page-404") || el;
 
   const SECTIONS = {
     projects: {
@@ -76,14 +76,25 @@ export default async function ({ addon, console, msg }) {
     const hit = apiCache.get(key);
     if (hit && Date.now() - hit.t < 300000) return hit.p;
     const p = (async () => {
-      const res = await fetch(SCRATCH_API_BASE + endpoint);
-      if (res.status === 404) {
-        const err = new Error("HTTP 404");
-        err.notFound = true;
-        throw err;
+      for (let tries = 0; ; tries++) {
+        let res = null;
+        try {
+          res = await fetch(SCRATCH_API_BASE + endpoint);
+        } catch (e) {
+          if (tries >= 2) throw e;
+        }
+        if (res) {
+          if (res.status === 404) {
+            const err = new Error("HTTP 404");
+            err.notFound = true;
+            throw err;
+          }
+          if (res.ok) return { data: await res.json() };
+          if (res.status !== 429 && res.status < 500) throw new Error(`HTTP ${res.status}`);
+          if (tries >= 2) throw new Error(`HTTP ${res.status}`);
+        }
+        await new Promise((r) => setTimeout(r, 400 * 2 ** tries));
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return { data: await res.json() };
     })();
     apiCache.set(key, { t: Date.now(), p });
     p.catch(() => {
