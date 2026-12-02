@@ -501,8 +501,10 @@ export default async function ({ addon, console, msg }) {
     ul.textContent = "";
     if (!items.length) {
       const li = document.createElement("li");
-      li.className = "empty";
-      li.textContent = emptyMsg;
+      li.className = "empty-field";
+      const h4 = document.createElement("h4");
+      h4.textContent = emptyMsg;
+      li.appendChild(h4);
       ul.appendChild(li);
       return;
     }

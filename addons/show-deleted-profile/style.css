@@ -1,12 +1,12 @@
 /* Based on https://github.com/InsanityStudio/screleted */
 .sa-deleted-profile .header-text .profile-details {
-  color: #999;
+  color: var(--darkWww-gray-scratchr2GrayText, #999);
   margin-bottom: 0;
   line-height: 16px;
 }
 
 .sa-deleted-profile .header-text .profile-details .group {
-  border-right: 1px solid #ccc;
+  border-right: 1px solid var(--darkWww-gray-divider15, #ccc);
   margin-right: 5px;
   padding-right: 5px;
 }
@@ -24,7 +24,7 @@
 
 .sa-deleted-profile #profile-box #bio-readonly p,
 .sa-deleted-profile #profile-box #status-readonly p {
-  color: #888;
+  color: var(--darkWww-box-scratchr2Text, #888);
 }
 
 .sa-deleted-profile #profile-box .user-content {
@@ -38,11 +38,16 @@
   position: absolute;
   top: 0;
   right: 0;
-  background: #f9f9f9;
+  background-color: var(--darkWww-gray-scratchr2, #f9f9f9);
+  color: var(--darkWww-gray-scratchr2Text, inherit);
   height: 280px;
   padding: 10px;
-  border-left: 1px solid #ddd;
+  border-left: 1px solid var(--darkWww-border-15, #ddd);
   width: 265px;
+}
+
+.sa-deleted-profile #profile-box .doing h3 {
+  color: var(--darkWww-gray-scratchr2HeaderText, inherit);
 }
 
 .sa-deleted-profile #profile-box .inner {
@@ -79,7 +84,7 @@
 .sa-deleted-profile .acct {
   font-size: 14px;
   line-height: 1.8;
-  color: #575e75;
+  color: var(--darkWww-gray-scratchr2Text, #575e75);
   padding-top: 4px;
 }
 
@@ -115,22 +120,27 @@
 }
 
 .sa-deleted-profile .sa-sdp-grid .msg {
-  color: #888;
+  color: var(--darkWww-box-scratchr2GrayText, #888);
   font-style: italic;
   padding: 10px 0;
 }
 
-.sa-deleted-profile .sa-sdp-grid .empty {
+.sa-deleted-profile .sa-sdp-grid .empty-field {
   width: 100%;
   box-sizing: border-box;
-  background: #d9ecf7;
-  border: 1px solid #c5e0f0;
-  border-radius: 6px;
-  text-align: center;
-  font-weight: bold;
-  font-size: 18px;
-  color: #575e75;
+  margin: 0;
   padding: 32px 20px;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid var(--darkWww-blue-20, #c5e0f0);
+  background-color: var(--darkWww-blue, #d9ecf7);
+}
+
+.sa-deleted-profile .sa-sdp-grid .empty-field h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--darkWww-blue-text, #575e75);
 }
 
 .sa-deleted-profile .sa-sdp-card {
@@ -140,7 +150,7 @@
 
 .sa-deleted-profile .sa-sdp-card img {
   display: block;
-  background: #f2f2f2;
+  background-color: var(--darkWww-gray-scratchr2, #f2f2f2);
 }
 
 .sa-deleted-profile .sa-sdp-card a {
@@ -165,7 +175,7 @@
 .sa-deleted-profile .sa-sdp-card .by {
   display: block;
   font-size: 12px;
-  color: #575e75;
+  color: var(--darkWww-box-scratchr2GrayText, #575e75);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -173,7 +183,7 @@
 
 .sa-deleted-profile .sa-sdp-card .by a {
   font-weight: normal;
-  color: #575e75;
+  color: var(--darkWww-box-scratchr2GrayText, #575e75);
 }
 
 .sa-deleted-profile .sa-sdp-card .by a:hover {
@@ -194,26 +204,13 @@
   position: relative;
   box-sizing: content-box;
   width: 170px;
-  border: 1px solid #d9d9d9;
+  border: 1px solid var(--darkWww-border-15, #d9d9d9);
   padding: 6px;
-  background: #fff;
+  background-color: var(--darkWww-box, #fff);
 }
 
 .sa-deleted-profile .sa-sdp-card.studio .name {
   max-width: 188px;
-}
-
-.sa-deleted-profile .sa-sdp-card.studio .badge {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  width: 26px;
-  height: 19px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .sa-deleted-profile .sa-sdp-card.studio img {
@@ -237,7 +234,7 @@
 .sa-deleted-profile #sa-sdp-full-view .media-grid .msg {
   list-style: none;
   padding: 12px 0;
-  color: #575e75;
+  color: var(--darkWww-box-scratchr2GrayText, #575e75);
   font-style: italic;
 }
 
