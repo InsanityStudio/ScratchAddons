@@ -1,0 +1,26 @@
+{
+  "name": "Show deleted profiles",
+  "description": "Displays deleted Scratch user profiles on their /users/<username>/ page using the Scratch API, as if they were real profiles.",
+  "credits": [
+    {
+      "name": "InsanityStudio",
+      "link": "https://github.com/InsanityStudio/screleted"
+    }
+  ],
+  "userscripts": [
+    {
+      "url": "userscript.js",
+      "matches": ["https://scratch.mit.edu/users/*"]
+    }
+  ],
+  "userstyles": [
+    {
+      "url": "style.css",
+      "matches": ["https://scratch.mit.edu/users/*"]
+    }
+  ],
+  "dynamicEnable": true,
+  "dynamicDisable": true,
+  "versionAdded": "1.46.0",
+  "tags": ["community", "profiles"]
+}

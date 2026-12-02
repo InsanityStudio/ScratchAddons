@@ -1,0 +1,23 @@
+{
+  "show-deleted-profile/scr-group": "Scratcher",
+  "show-deleted-profile/joined": "Joined",
+  "show-deleted-profile/about-me": "About me",
+  "show-deleted-profile/wiwo": "What I'm working on",
+  "show-deleted-profile/featured-project": "Featured Project",
+  "show-deleted-profile/what-ive-been-doing": "What I've been doing",
+  "show-deleted-profile/account": "Account:",
+  "show-deleted-profile/deleted": "Deleted",
+  "show-deleted-profile/messages": "Messages:",
+  "show-deleted-profile/shared-projects": "Shared Projects",
+  "show-deleted-profile/favorite-projects": "Favorite Projects",
+  "show-deleted-profile/favorites": "Favorites",
+  "show-deleted-profile/studios-following": "Studios I'm Following",
+  "show-deleted-profile/studios-following-full": "Studios I Follow",
+  "show-deleted-profile/studios-curate": "Studios I Curate",
+  "show-deleted-profile/following": "Following",
+  "show-deleted-profile/followers": "Followers",
+  "show-deleted-profile/view-all": "View all",
+  "show-deleted-profile/back-to-profile": "Back to profile",
+  "show-deleted-profile/loading": "Loading…",
+  "show-deleted-profile/unknown": "Unknown"
+}

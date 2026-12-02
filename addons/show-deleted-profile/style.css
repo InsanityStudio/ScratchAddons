@@ -1,0 +1,252 @@
+/* Based on https://github.com/InsanityStudio/screleted */
+.sa-deleted-profile .header-text .profile-details {
+  color: #999;
+  margin-bottom: 0;
+  line-height: 16px;
+}
+
+.sa-deleted-profile .header-text .profile-details .group {
+  border-right: 1px solid #ccc;
+  margin-right: 5px;
+  padding-right: 5px;
+}
+
+.sa-deleted-profile .header-text .profile-details .location {
+  display: block;
+}
+
+.sa-deleted-profile #profile-box .about {
+  width: 310px;
+  padding-left: 20px;
+  padding-bottom: 10px;
+  position: relative;
+}
+
+.sa-deleted-profile #profile-box #bio-readonly p,
+.sa-deleted-profile #profile-box #status-readonly p {
+  color: #888;
+}
+
+.sa-deleted-profile #profile-box .user-content {
+  width: 642px;
+  position: relative;
+  height: 290px;
+}
+
+.sa-deleted-profile #profile-box .doing {
+  margin: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #f9f9f9;
+  height: 280px;
+  padding: 10px;
+  border-left: 1px solid #ddd;
+  width: 265px;
+}
+
+.sa-deleted-profile #profile-box .inner {
+  padding: 10px 0 0 0 !important;
+}
+
+.sa-deleted-profile #profile-box .user-content .player {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  width: 282px;
+}
+
+.sa-deleted-profile #profile-box .user-content .player .title {
+  display: block;
+  margin-top: 4px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sa-deleted-profile #profile-bio,
+.sa-deleted-profile #profile-status {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.sa-deleted-profile .read-only .viewport {
+  height: 105px;
+  overflow: auto;
+}
+
+.sa-deleted-profile .acct {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #575e75;
+  padding-top: 4px;
+}
+
+.sa-deleted-profile .acct .del {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+.sa-deleted-profile .sa-sdp-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  padding: 12px 26px;
+  margin: 0;
+  list-style: none;
+}
+
+.sa-deleted-profile .sa-sdp-grid.preview {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.sa-deleted-profile .sa-sdp-grid.preview.k-project {
+  gap: 32px;
+}
+
+.sa-deleted-profile .sa-sdp-grid.preview.k-studio {
+  gap: 40px;
+}
+
+.sa-deleted-profile .sa-sdp-grid.preview.k-user {
+  gap: 37px;
+}
+
+.sa-deleted-profile .sa-sdp-grid .msg {
+  color: #888;
+  font-style: italic;
+  padding: 10px 0;
+}
+
+.sa-deleted-profile .sa-sdp-grid .empty {
+  width: 100%;
+  box-sizing: border-box;
+  background: #d9ecf7;
+  border: 1px solid #c5e0f0;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  color: #575e75;
+  padding: 32px 20px;
+}
+
+.sa-deleted-profile .sa-sdp-card {
+  width: 144px;
+  flex: 0 0 auto;
+}
+
+.sa-deleted-profile .sa-sdp-card img {
+  display: block;
+  background: #f2f2f2;
+}
+
+.sa-deleted-profile .sa-sdp-card a {
+  text-decoration: none;
+}
+
+.sa-deleted-profile .sa-sdp-card .name {
+  display: block;
+  padding: 6px 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.sa-deleted-profile .sa-sdp-card.project .name,
+.sa-deleted-profile .sa-sdp-card.project .by {
+  width: 144px;
+}
+
+.sa-deleted-profile .sa-sdp-card .by {
+  display: block;
+  font-size: 12px;
+  color: #575e75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sa-deleted-profile .sa-sdp-card .by a {
+  font-weight: normal;
+  color: #575e75;
+}
+
+.sa-deleted-profile .sa-sdp-card .by a:hover {
+  text-decoration: underline;
+}
+
+.sa-deleted-profile .sa-sdp-card.project img {
+  width: 144px;
+  height: 108px;
+}
+
+.sa-deleted-profile .sa-sdp-card.studio {
+  width: 184px;
+}
+
+.sa-deleted-profile .sa-sdp-card.studio .thumb {
+  display: block;
+  position: relative;
+  box-sizing: content-box;
+  width: 170px;
+  border: 1px solid #d9d9d9;
+  padding: 6px;
+  background: #fff;
+}
+
+.sa-deleted-profile .sa-sdp-card.studio .name {
+  max-width: 188px;
+}
+
+.sa-deleted-profile .sa-sdp-card.studio .badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 26px;
+  height: 19px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sa-deleted-profile .sa-sdp-card.studio img {
+  width: 170px;
+  height: 100px;
+}
+
+.sa-deleted-profile .sa-sdp-card.user {
+  width: 60px;
+}
+
+.sa-deleted-profile .sa-sdp-card.user img {
+  width: 60px;
+  height: 60px;
+}
+
+.sa-deleted-profile .sa-sdp-card.user .name {
+  font-size: 13px;
+}
+
+.sa-deleted-profile #sa-sdp-full-view .media-grid .msg {
+  list-style: none;
+  padding: 12px 0;
+  color: #575e75;
+  font-style: italic;
+}
+
+.sa-deleted-profile .box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sa-deleted-profile #profile-data .box-head {
+  display: block;
+}
