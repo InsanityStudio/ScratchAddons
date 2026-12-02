@@ -231,41 +231,8 @@
   font-size: 13px;
 }
 
-.sa-deleted-profile #sa-sdp-full-view .box-head {
-  padding: 10px 20px;
-}
-
-.sa-deleted-profile #sa-sdp-full-view .box-head .portrait {
-  float: left;
-  margin-right: 12px;
-}
-
-.sa-deleted-profile #sa-sdp-full-view .box-head .portrait img {
-  display: block;
-  width: 55px;
-  height: 55px;
-  border: 1px solid var(--darkWww-border-20, #ccc);
-}
-
-.sa-deleted-profile #sa-sdp-full-view .box-head h2 {
-  margin: 4px 0 0;
-  line-height: normal;
-}
-
-.sa-deleted-profile #sa-sdp-full-view .box-content {
-  padding: 18px 20px;
-}
-
 .sa-deleted-profile #sa-sdp-full-view .media-grid ul {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 32px;
-  list-style: none;
-}
-
-.sa-deleted-profile #sa-sdp-full-view .media-grid .thumb.item {
-  margin: 0;
+  margin-left: 20px;
 }
 
 .sa-deleted-profile #sa-sdp-full-view .media-grid .msg {
