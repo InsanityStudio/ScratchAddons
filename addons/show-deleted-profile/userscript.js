@@ -399,13 +399,23 @@ export default async function ({ addon, console, msg }) {
   fullBox.className = "box";
   const fullHead = document.createElement("div");
   fullHead.className = "box-head";
-  const fullH4 = document.createElement("h4");
-  const backLink = document.createElement("a");
-  backLink.href = profileUrl(user.username);
-  backLink.textContent = `« ${msg("back-to-profile")}`;
+  const fullH2 = document.createElement("h2");
+  const fullAvatarLink = document.createElement("a");
+  fullAvatarLink.href = profileUrl(user.username);
+  const fullAvatarImg = document.createElement("img");
+  fullAvatarImg.className = "user-icon";
+  fullAvatarImg.src = avatarSrc;
+  fullAvatarImg.width = 32;
+  fullAvatarImg.height = 32;
+  fullAvatarImg.style.marginRight = "8px";
+  fullAvatarImg.style.verticalAlign = "middle";
+  fullAvatarLink.appendChild(fullAvatarImg);
+  const fullUserLink = document.createElement("a");
+  fullUserLink.href = profileUrl(user.username);
+  fullUserLink.textContent = user.username;
   const fullSectionSpan = document.createElement("span");
-  fullH4.append(backLink, " / ", fullSectionSpan);
-  fullHead.appendChild(fullH4);
+  fullH2.append(fullAvatarLink, fullUserLink, " \u00bb ", fullSectionSpan);
+  fullHead.appendChild(fullH2);
   const fullContent = document.createElement("div");
   fullContent.className = "box-content";
   const fullGridWrap = document.createElement("div");
@@ -510,6 +520,124 @@ export default async function ({ addon, console, msg }) {
     }
     const frag = document.createDocumentFragment();
     for (const it of items) frag.appendChild(createCard(kind, it, showAuthor));
+    ul.appendChild(frag);
+  }
+
+  function createFullItem(kind, item, showAuthor) {
+    const li = document.createElement("li");
+    if (kind === "user") {
+      const imgs = item.profile?.images || {};
+      const src = imgs["60x60"] || imgs["90x90"] || DEFAULT_AVATAR;
+      li.className = "user thumb item";
+      const a = document.createElement("a");
+      a.href = profileUrl(item.username);
+      a.title = item.username;
+      const img = document.createElement("img");
+      img.className = "lazy";
+      img.width = 60;
+      img.height = 60;
+      img.loading = "lazy";
+      img.src = src;
+      a.appendChild(img);
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "title";
+      const titleA = document.createElement("a");
+      titleA.href = profileUrl(item.username);
+      titleA.title = item.username;
+      titleA.textContent = item.username;
+      titleSpan.appendChild(titleA);
+      li.append(a, titleSpan);
+    } else if (kind === "studio") {
+      const url = `https://scratch.mit.edu/studios/${encodeURIComponent(item.id)}/`;
+      const src = `https://cdn2.scratch.mit.edu/get_image/gallery/${item.id}_170x100.png`;
+      li.className = "gallery thumb item";
+      const a = document.createElement("a");
+      a.href = url;
+      a.className = "image";
+      const imgSpan = document.createElement("span");
+      imgSpan.className = "image";
+      const img = document.createElement("img");
+      img.className = "lazy";
+      img.width = 170;
+      img.height = 100;
+      img.loading = "lazy";
+      img.style.display = "block";
+      img.src = src;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = item.image || DEFAULT_PROJECT;
+      };
+      imgSpan.appendChild(img);
+      const stats = document.createElement("span");
+      stats.className = "stats";
+      const icon = document.createElement("span");
+      icon.className = "icon-sm studio white";
+      stats.appendChild(icon);
+      a.append(imgSpan, stats);
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "title";
+      const titleA = document.createElement("a");
+      titleA.href = url;
+      titleA.textContent = item.title;
+      titleSpan.appendChild(titleA);
+      li.append(a, titleSpan);
+    } else {
+      const url = `https://scratch.mit.edu/projects/${item.id}/`;
+      const src = `https://cdn2.scratch.mit.edu/get_image/project/${item.id}_144x108.png`;
+      const name = showAuthor === "owner" ? item.author?.username || user.username : item.author?.username || "";
+      li.className = "project thumb item";
+      const a = document.createElement("a");
+      a.href = url;
+      const img = document.createElement("img");
+      img.className = "lazy image";
+      img.width = 144;
+      img.height = 108;
+      img.loading = "lazy";
+      img.src = src;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = item.image || DEFAULT_PROJECT;
+      };
+      a.appendChild(img);
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "title";
+      const titleA = document.createElement("a");
+      titleA.href = url;
+      titleA.textContent = item.title;
+      titleSpan.appendChild(titleA);
+      const ownerSpan = document.createElement("span");
+      ownerSpan.className = "owner";
+      if (name || showAuthor === "author") {
+        ownerSpan.append("by ");
+        const pname = document.createElement("a");
+        pname.href = name ? profileUrl(name) : "#";
+        pname.textContent = name || "…";
+        ownerSpan.appendChild(pname);
+        if (showAuthor === "author" && !name) fillMaker(pname, item);
+      }
+      li.append(a, titleSpan, ownerSpan);
+    }
+    return li;
+  }
+
+  function fillFull(ul, kind, items, emptyMsg, showAuthor) {
+    ul.textContent = "";
+    if (!items.length) {
+      const li = document.createElement("li");
+      li.className = "msg";
+      li.textContent = emptyMsg;
+      ul.appendChild(li);
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    for (const it of items) {
+      frag.appendChild(document.createTextNode("\n       "));
+      const spacer = document.createElement("li");
+      spacer.appendChild(document.createTextNode("\n"));
+      frag.appendChild(spacer);
+      frag.appendChild(createFullItem(kind, it, showAuthor));
+      frag.appendChild(document.createTextNode("\n"));
+    }
     ul.appendChild(frag);
   }
 
@@ -639,14 +767,13 @@ export default async function ({ addon, console, msg }) {
       }
       if (currentFull.key !== key || currentFull.page !== page) return;
 
-      fillGrid(
+      fillFull(
         fullGrid,
         sec.kind,
         items,
         page > 1 ? "No more results." : sec.empty(user.username),
         key === "favorites" ? "author" : key === "projects" ? "owner" : false
       );
-      fullGrid.className = "sa-sdp-grid";
 
       if (page > 1 || hasNext) {
         const prev = document.createElement(page > 1 ? "a" : "span");
@@ -683,12 +810,14 @@ export default async function ({ addon, console, msg }) {
     }
   }
 
-  backLink.onclick = (e) => {
+  const goBackToProfile = (e) => {
     e.preventDefault();
     fullView.style.display = "none";
     profileView.style.display = "";
     currentFull = { key: null, page: 1 };
   };
+  fullAvatarLink.onclick = goBackToProfile;
+  fullUserLink.onclick = goBackToProfile;
 
   root.addEventListener("click", (e) => {
     const viewAll = e.target.closest("[data-view-all]");
