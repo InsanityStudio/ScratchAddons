@@ -10,13 +10,13 @@
   "userscripts": [
     {
       "url": "userscript.js",
-      "matches": ["https://scratch.mit.edu/users/*"]
+      "matches": ["https://scratch.mit.edu/404/", "https://scratch.mit.edu/users/*"]
     }
   ],
   "userstyles": [
     {
       "url": "style.css",
-      "matches": ["https://scratch.mit.edu/users/*"]
+      "matches": ["https://scratch.mit.edu/404/", "https://scratch.mit.edu/users/*"]
     }
   ],
   "dynamicEnable": true,
