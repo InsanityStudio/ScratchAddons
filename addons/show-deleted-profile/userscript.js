@@ -404,8 +404,8 @@ export default async function ({ addon, console, msg }) {
   fullAvatarLink.href = profileUrl(user.username);
   const fullAvatarImg = document.createElement("img");
   fullAvatarImg.src = avatarSrc;
-  fullAvatarImg.width = 45;
-  fullAvatarImg.height = 45;
+  fullAvatarImg.width = 55;
+  fullAvatarImg.height = 55;
   fullAvatarLink.appendChild(fullAvatarImg);
   const fullH2 = document.createElement("h2");
   const fullUserLink = document.createElement("a");

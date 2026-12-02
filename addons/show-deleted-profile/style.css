@@ -232,7 +232,7 @@
 }
 
 .sa-deleted-profile #sa-sdp-full-view .box-head {
-  padding: 8px 20px;
+  padding: 10px 20px;
 }
 
 .sa-deleted-profile #sa-sdp-full-view .box-head .portrait {
@@ -242,24 +242,30 @@
 
 .sa-deleted-profile #sa-sdp-full-view .box-head .portrait img {
   display: block;
-  width: 45px;
-  height: 45px;
+  width: 55px;
+  height: 55px;
   border: 1px solid var(--darkWww-border-20, #ccc);
 }
 
 .sa-deleted-profile #sa-sdp-full-view .box-head h2 {
-  line-height: 47px;
-  margin: 0;
+  margin: 4px 0 0;
+  line-height: normal;
+}
+
+.sa-deleted-profile #sa-sdp-full-view .box-content {
+  padding: 18px 20px;
 }
 
 .sa-deleted-profile #sa-sdp-full-view .media-grid ul {
-  margin-left: 20px;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  list-style: none;
 }
 
-.sa-deleted-profile #sa-sdp-full-view .media-grid .project.thumb.item,
-.sa-deleted-profile #sa-sdp-full-view .media-grid .gallery.thumb.item {
-  margin-right: 22px;
-  margin-bottom: 14px;
+.sa-deleted-profile #sa-sdp-full-view .media-grid .thumb.item {
+  margin: 0;
 }
 
 .sa-deleted-profile #sa-sdp-full-view .media-grid .msg {
